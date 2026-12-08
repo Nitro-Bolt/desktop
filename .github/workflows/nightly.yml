@@ -13,7 +13,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  update-dependencies:
+    uses: ./.github/workflows/update-dependencies.yml
+    secrets: inherit
+
   prepare:
+    needs: update-dependencies
     runs-on: ubuntu-latest
     outputs:
       ref: ${{ steps.version.outputs.ref }}
@@ -27,26 +32,10 @@ jobs:
           ref: master
           token: ${{ secrets.AUTOMATION }}
           fetch-depth: 0
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
       - name: Install Node.js
         uses: actions/setup-node@v7
         with:
           node-version: 26
-      - name: Update nightly dependencies
-        run: pnpm update scratch-gui @nitro-bolt/docs @nitro-bolt/extensions @turbowarp/docs @turbowarp/extensions
-      - name: Commit dependency updates
-        run: |
-          if git diff --quiet -- pnpm-lock.yaml; then
-            echo "Nightly dependencies are already up to date."
-            exit 0
-          fi
-          git config user.name "GitHub Action"
-          git config user.email "action@github.com"
-          git add pnpm-lock.yaml
-          git commit -m "chore: update dependencies"
-          git pull --rebase origin master
-          git push origin master
       - id: version
         name: Prepare nightly version
         env:

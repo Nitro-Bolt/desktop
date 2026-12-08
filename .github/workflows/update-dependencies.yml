@@ -1,0 +1,46 @@
+name: Update Dependencies
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      AUTOMATION:
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-dependency-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v7
+        with:
+          ref: master
+          token: ${{ secrets.AUTOMATION }}
+          fetch-depth: 0
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Update dependencies
+        run: pnpm update scratch-gui @nitro-bolt/docs @nitro-bolt/extensions @turbowarp/docs @turbowarp/extensions
+      - name: Commit dependency updates
+        run: |
+          if git diff --quiet -- pnpm-lock.yaml; then
+            echo "Dependencies are already up to date."
+            exit 0
+          fi
+          git config user.name "GitHub Action"
+          git config user.email "action@github.com"
+          git add pnpm-lock.yaml
+          git commit -m "chore: update dependencies"
+          git pull --rebase origin master
+          git push origin master
