@@ -1,6 +1,7 @@
 const {app, Menu, clipboard, BrowserWindow} = require('electron');
 const {translate} = require('./l10n');
 const openExternal = require('./open-external');
+const AbstractWindow = require('./windows/abstract');
 
 app.on('web-contents-created', (_event, webContents) => {
   webContents.on('context-menu', (event, params) => {
@@ -35,7 +36,12 @@ app.on('web-contents-created', (_event, webContents) => {
         label: translate('context.open-link'),
         enabled: !url.startsWith('blob:'),
         click: () => {
-          openExternal(url);
+          const window = AbstractWindow.getWindowByWebContents(webContents);
+          if (window) {
+            window.openLink(url);
+          } else {
+            openExternal(url);
+          }
         }
       });
       menuItems.push({
@@ -48,8 +54,8 @@ app.on('web-contents-created', (_event, webContents) => {
         id: 'cut',
         label: translate('context.cut'),
         enabled: hasText,
-        click: () => {
-          clipboard.writeText(text);
+        click: async () => {
+          await clipboard.writeText(text);
           webContents.cut();
         }
       });
@@ -59,8 +65,8 @@ app.on('web-contents-created', (_event, webContents) => {
         id: 'copy',
         label: translate('context.copy'),
         enabled: hasText,
-        click: () => {
-          clipboard.writeText(text);
+        click: async () => {
+          await clipboard.writeText(text);
         }
       });
     }

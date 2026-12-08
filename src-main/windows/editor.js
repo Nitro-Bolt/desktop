@@ -25,6 +25,7 @@ const gitService = require('../git-service');
 const gitProject = require('../git-project');
 const SecurityPromptWindow = require('./security-prompt.js');
 const {getExtensionHostPrefix, getLocalExtensionPath} = require('../extension-host');
+const DocsWindow = require('./docs');
 
 const TYPE_FILE = 'file';
 const TYPE_URL = 'url';
@@ -869,6 +870,12 @@ class EditorWindow extends ProjectRunningWindow {
     }
 
     return super.handleWindowOpen(details);
+  }
+
+  openLink (url) {
+    if (!DocsWindow.tryOpen(url)) {
+      super.openLink(url);
+    }
   }
 
   canExitFullscreenByPressingEscape () {

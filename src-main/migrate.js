@@ -51,6 +51,11 @@ const getKernelMajorVersion = () => {
 };
 
 /**
+ * @returns {boolean} true if running on 32-bit version of app on a 64-bit computer via a translation layer
+ */
+const isUnnecessary32Bit = () => process.platform === 'win32' && process.arch === 'ia32' && process.env.PROCESSOR_ARCHITEW6432 === 'AMD64';
+
+/**
  * @returns {boolean} true if the app should continue to launch
  */
 const migrate = async () => {
@@ -63,6 +68,24 @@ const migrate = async () => {
     buttons: [
       translate('arm-translation.ok'),
       translate('arm-translation.ignore')
+    ],
+    cancelId: 0,
+    defaultId: 0,
+    noLink: true
+  }) === 0) {
+    openUpdatePage();
+    return false;
+  }
+
+  // Ask people not to use 32-bit builds on 64-bit systems
+  if (packageJSON.tw_warn_legacy && isUnnecessary32Bit() && dialog.showMessageBoxSync({
+    title: APP_NAME,
+    type: 'warning',
+    message: translate('unnecessary-32-bit.title'),
+    detail: translate('unnecessary-32-bit.message').replace('{APP_NAME}', APP_NAME),
+    buttons: [
+      translate('unnecessary-32-bit.ok'),
+      translate('unnecessary-32-bit.ignore')
     ],
     cancelId: 0,
     defaultId: 0,
@@ -85,7 +108,9 @@ const migrate = async () => {
       // Legacy build for macOS 10.15 uses Electron 32
       (getElectronMajorVersion() === 32 && getKernelMajorVersion() >= 20) ||
       // Legacy build for macOS 11 uses Electron 37
-      (getElectronMajorVersion() === 37 && getKernelMajorVersion() >= 21)
+      (getElectronMajorVersion() === 37 && getKernelMajorVersion() >= 21) ||
+      // Legacy build for macOS 12 uses Electron 43
+      (getElectronMajorVersion() === 43 && getKernelMajorVersion() >= 22)
     ))
   )) {
     const result = dialog.showMessageBoxSync({

@@ -67,6 +67,10 @@ const handleClickAbout = () => {
   EditorPreload.openAbout();
 };
 
+const handleClickDocumentation = () => {
+  window.open('https://docs.nitrobolt.org/');
+};
+
 const handleClickSourceCode = () => {
   window.open('https://github.com/Nitro-Bolt');
 };
@@ -343,6 +347,10 @@ const DesktopHOC = function (WrappedComponent) {
             {
               title: this.messages['in-app-about.desktop-settings'],
               onClick: handleClickDesktopSettings
+            },
+            {
+              title: this.messages['in-app-about.documentation'],
+              onClick: handleClickDocumentation
             },
             {
               title: this.messages['in-app-about.privacy'],

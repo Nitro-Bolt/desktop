@@ -10,7 +10,7 @@
     "email": "contact@nitrobolt.org"
   },
   "scripts": {
-    "fetch": "node scripts/download-library-files.mjs && node scripts/download-packager.mjs && node scripts/prepare-extensions.mjs",
+    "fetch": "node scripts/download-library-files.mjs && node scripts/download-packager.mjs && node scripts/prepare-extensions.mjs && node scripts/prepare-docs.mjs",
     "webpack:compile": "webpack",
     "webpack:watch": "webpack --watch",
     "webpack:prod": "cross-env NODE_ENV=production webpack",
@@ -29,15 +29,17 @@
     "@babel/preset-env": "^7.12.16",
     "@babel/preset-react": "^7.13.13",
     "@electron/fuses": "^2.1.2",
+    "@nitro-bolt/docs": "github:Nitro-Bolt/docs#master",
     "@nitro-bolt/extensions": "github:Nitro-Bolt/extensions#master",
     "@transifex/api": "4.3.0",
+    "@turbowarp/docs": "github:TurboWarp/docs#master",
     "@turbowarp/extensions": "github:TurboWarp/extensions#master",
     "autoprefixer": "^9.8.8",
     "babel-loader": "^8.4.1",
     "copy-webpack-plugin": "^6.4.1",
     "cross-env": "^10.1.0",
     "css-loader": "^1.0.1",
-    "electron": "^43.8.4",
+    "electron": "^45.5.0",
     "electron-builder": "^26.18.0",
     "file-loader": "^6.2.0",
     "monaco-editor-webpack-plugin": "^4.2.0",
@@ -86,7 +88,8 @@
       "src-renderer/**/*",
       "dist-renderer-webpack/**/*",
       "dist-library-files/**/*",
-      "dist-extensions/**/*"
+      "dist-extensions/**/*",
+      "dist-docs/**/*"
     ],
     "extraResources": [
       {

@@ -34,7 +34,7 @@ jobs:
         with:
           node-version: 26
       - name: Update nightly dependencies
-        run: pnpm update scratch-gui @nitro-bolt/extensions @turbowarp/extensions
+        run: pnpm update scratch-gui @nitro-bolt/docs @nitro-bolt/extensions @turbowarp/docs @turbowarp/extensions
       - name: Commit dependency updates
         run: |
           if git diff --quiet -- pnpm-lock.yaml; then

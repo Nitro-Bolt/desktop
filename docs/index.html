@@ -608,6 +608,9 @@
         if (distribution === 'release-mac-dmg-universal-legacy-11') {
           return 'NitroBolt-MacOSLegacy-11-universal-{version}.dmg';
         }
+        if (distribution === 'release-mac-dmg-universal-legacy-12') {
+          return 'NitroBolt-MacOSLegacy-12-universal-{version}.dmg';
+        }
         return null;
       };
       const updateAsset = updateRelease && assetForDistribution(distribution);
@@ -757,10 +760,10 @@
       </div>
 
       <div data-if-os="mac">
-        <a class="download-button" href="https://github.com/Nitro-Bolt/desktop/releases" data-asset="NitroBolt-MacOS-universal-{version}.dmg" data-l10n="mac-modern-download">Download for macOS 12 and later</a>
+        <a class="download-button" href="https://github.com/Nitro-Bolt/desktop/releases" data-asset="NitroBolt-MacOS-universal-{version}.dmg" data-l10n="mac-modern-download">Download for macOS 13 and later</a>
         <p>
           <a href="#mac-legacy" data-l10n="mac-legacy-link">
-            See downloads for macOS 10.13 - 11 below
+            See downloads for macOS 10.13 - 12 below
           </a>
         </p>
       </div>
@@ -942,18 +945,19 @@
     </div>
 
     <div class="manual-installation section" id="mac">
-      <h2 data-l10n="mac">Install on macOS 12 and later</h2>
+      <h2 data-l10n="mac">Install on macOS 13 and later</h2>
       <p data-l10n="mac-install-help">Download the disk image, open it, and drag NitroBolt into Applications. If Finder says NitroBolt already exists, choose "Replace."</p>
       <p data-l10n="mac-unsigned-warning">NitroBolt is not currently signed or notarized. If macOS blocks the first launch, Control-click NitroBolt in Applications, choose "Open," then confirm that you want to open it.</p>
-      <a class="download-button" href="https://github.com/Nitro-Bolt/desktop/releases" data-asset="NitroBolt-MacOS-universal-{version}.dmg" data-l10n="mac-modern-download">Download for macOS 12 and later</a>
+      <a class="download-button" href="https://github.com/Nitro-Bolt/desktop/releases" data-asset="NitroBolt-MacOS-universal-{version}.dmg" data-l10n="mac-modern-download">Download for macOS 13 and later</a>
     </div>
 
     <div class="manual-installation section" id="mac-legacy">
-      <h2 data-l10n="mac-legacy-header">Install on macOS 10.13 - 11</h2>
+      <h2 data-l10n="mac-legacy-header">Install on macOS 10.13 - 12</h2>
       <p data-l10n="mac-legacy-description">These builds support older macOS versions by using older versions of Electron. They are slower and receive fewer security improvements than the standard build. Open the disk image, then drag NitroBolt into Applications.</p>
       <p data-l10n="mac-legacy-open-help">If macOS blocks the first launch, Control-click NitroBolt in Applications, choose "Open," then confirm that you want to open it.</p>
 
       <ul class="download-list">
+        <li><a class="download-button" href="https://github.com/Nitro-Bolt/desktop/releases" data-asset="NitroBolt-MacOSLegacy-12-universal-{version}.dmg">macOS 12</a></li>
         <li><a class="download-button" href="https://github.com/Nitro-Bolt/desktop/releases" data-asset="NitroBolt-MacOSLegacy-11-universal-{version}.dmg">macOS 11</a></li>
         <li><a class="download-button" href="https://github.com/Nitro-Bolt/desktop/releases" data-asset="NitroBolt-MacOSLegacy-10.15-x86_64-{version}.dmg">macOS 10.15</a></li>
         <li><a class="download-button" href="https://github.com/Nitro-Bolt/desktop/releases" data-asset="NitroBolt-MacOSLegacy-10.13-10.14-x86_64-{version}.dmg">macOS 10.14</a></li>

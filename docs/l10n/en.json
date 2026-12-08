@@ -24,10 +24,10 @@
     "string": "If a Windows SmartScreen alert appears, click \"More info,\" verify that the file came from the official NitroBolt GitHub release, then click \"Run anyway.\""
   },
   "mac-modern-download": {
-    "string": "Download for macOS 12 and later"
+    "string": "Download for macOS 13 and later"
   },
   "mac-legacy-link": {
-    "string": "See downloads for macOS 10.13 - 11 below"
+    "string": "See downloads for macOS 10.13 - 12 below"
   },
   "downlin": {
     "string": "Read Linux installation instructions"
@@ -144,10 +144,10 @@
     "string": "Download legacy installer (64-bit, recommended)"
   },
   "mac": {
-    "string": "Install on macOS 12 and later"
+    "string": "Install on macOS 13 and later"
   },
   "mac-legacy-header": {
-    "string": "Install on macOS 10.13 - 11"
+    "string": "Install on macOS 10.13 - 12"
   },
   "lin": {
     "string": "Install on Linux"

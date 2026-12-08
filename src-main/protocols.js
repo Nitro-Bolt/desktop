@@ -15,6 +15,7 @@ const packageJSON = require('../package.json');
  * @property {boolean} [brotli] Defaults to false
  * @property {boolean} [embeddable] Defaults to false
  * @property {boolean} [stream] Defaults to false
+ * @property {boolean} [codeCache] Defaults to false. Requires standard.
  * @property {string} [directoryIndex] Defaults to none
  * @property {string} [defaultExtension] Defaults to none
  * @property {string} [csp] Defaults to none
@@ -29,6 +30,7 @@ const FILE_SCHEMES = {
     supportFetch: true,
     secure: true,
     embeddable: true, // migration helper
+    codeCache: true, // editor JS is huge; compiling it takes long enough that it's worth the disk space to cache
   },
   'nb-desktop-settings': {
     root: path.resolve(__dirname, '../src-renderer/desktop-settings'),
@@ -70,6 +72,26 @@ const FILE_SCHEMES = {
     defaultExtension: '.html',
     csp: "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'"
   },
+  'nb-docs': {
+    root: path.resolve(__dirname, '../dist-docs/nitrobolt'),
+    standard: true,
+    supportFetch: true,
+    secure: true, // for navigator.clipboard
+    brotli: true,
+    directoryIndex: 'index.html',
+    defaultExtension: '.html',
+    csp: "default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self'; frame-src https://nitrobolt.org https://turbowarp.org"
+  },
+  'tw-docs': {
+    root: path.resolve(__dirname, '../dist-docs/turbowarp'),
+    standard: true,
+    supportFetch: true,
+    secure: true, // for navigator.clipboard
+    brotli: true,
+    directoryIndex: 'index.html',
+    defaultExtension: '.html',
+    csp: "default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self'; frame-src https://nitrobolt.org https://turbowarp.org"
+  },
   'nb-update': {
     root: path.resolve(__dirname, '../src-renderer/update'),
     nativeWindowStyle: true,
@@ -93,6 +115,7 @@ const MIME_TYPES = new Map();
 MIME_TYPES.set('.html', 'text/html');
 MIME_TYPES.set('.css', 'text/css');
 MIME_TYPES.set('.js', 'text/javascript');
+MIME_TYPES.set('.css', 'text/css');
 MIME_TYPES.set('.map', 'application/json');
 MIME_TYPES.set('.txt', 'text/plain');
 MIME_TYPES.set('.json', 'application/json');
@@ -123,7 +146,8 @@ protocol.registerSchemesAsPrivileged(Object.entries(FILE_SCHEMES).map(([scheme, 
     supportFetchAPI: !!metadata.supportFetch,
     corsEnabled: !!metadata.cors,
     secure: !!metadata.secure,
-    stream: !!metadata.stream
+    stream: !!metadata.stream,
+    codeCache: !!metadata.codeCache
   }
 })));
 

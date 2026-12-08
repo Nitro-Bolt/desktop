@@ -139,6 +139,7 @@ jobs:
           # diffs the ASARs and finds spurious differences. Not clear why.
           node release-automation/build.mjs --mac --universal "${PRODUCTION_ARGUMENT[@]}"
           node release-automation/build.mjs --mac-legacy-11 --universal "${PRODUCTION_ARGUMENT[@]}"
+          node release-automation/build.mjs --mac-legacy-12 --universal "${PRODUCTION_ARGUMENT[@]}"
           node release-automation/build.mjs --mac-legacy-10.13-10.14 --mac-legacy-10.15 --x64 "${PRODUCTION_ARGUMENT[@]}"
       - name: Print file tree
         run: node scripts/print-file-tree.mjs dist
@@ -149,6 +150,7 @@ jobs:
           EXPECTED=(
             "dist/NitroBolt-MacOS-universal-$VERSION.dmg"
             "dist/NitroBolt-MacOSLegacy-11-universal-$VERSION.dmg"
+            "dist/NitroBolt-MacOSLegacy-12-universal-$VERSION.dmg"
             "dist/NitroBolt-MacOSLegacy-10.15-x86_64-$VERSION.dmg"
             "dist/NitroBolt-MacOSLegacy-10.13-10.14-x86_64-$VERSION.dmg"
           )

@@ -35,6 +35,7 @@ Nightly packages are stored as artifacts on the workflow run and replace the ass
 - `--mac-legacy-10.13-10.14`: Intel build for macOS 10.13 and 10.14.
 - `--mac-legacy-10.15`: Intel build for macOS 10.15.
 - `--mac-legacy-11`: Universal build for macOS 11.
+- `--mac-legacy-12`: Universal build for macOS 12.
 - `--mac-dir`: Unpacked macOS application for debugging.
 - `--debian`: Debian package.
 - `--rpm`: RPM package.
