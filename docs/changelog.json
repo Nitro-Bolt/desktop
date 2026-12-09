@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.1.0",
+    "date": "2026-12-9",
+    "notes": [
+      "Paint editor fixes and QOL improvements",
+      "Variable typing fixes",
+      "Checkbox monitor for variables that use boolean type",
+      "Group fixes and improvements",
+      "Costume/Sounds/Assets tab selector upgrades",
+      "Fix ctrl+r behavior on Desktop (TurboWarp inherited bug)",
+      "New docs",
+      "Advanced Settings are now Project Settings and include packager stuff",
+      "Fix compiler issues",
+      "New extension: Temporary Variables!"
+    ]
+  },
+  {
     "version": "1.0.3",
     "date": "2026-11-19",
     "notes": [
