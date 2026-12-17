@@ -32,7 +32,7 @@ importers:
         version: https://codeload.github.com/Nitro-Bolt/docs/tar.gz/5814353032ba46e26a7da15e9c7ec812cdb3b718
       '@nitro-bolt/extensions':
         specifier: github:Nitro-Bolt/extensions#master
-        version: https://codeload.github.com/Nitro-Bolt/extensions/tar.gz/e1cfc65fcbc92243bde39d908fd0b739ddca41f4(jiti@2.5.1)
+        version: https://codeload.github.com/Nitro-Bolt/extensions/tar.gz/79b37cd4de13d5e8d97803ce9d2e3dd2611d3e3a(jiti@2.5.1)
       '@transifex/api':
         specifier: 4.3.0
         version: 4.3.0
@@ -83,7 +83,7 @@ importers:
         version: 6.0.3(postcss@8.5.6)
       scratch-gui:
         specifier: github:Nitro-Bolt/scratch-gui#develop
-        version: https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/62d1868be71417b9e2ae5d3aa979fd9d103338d2(react-dom@16.14.0(react@16.14.0))(react-intl-redux@0.7.0(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-redux@5.0.7(react@16.14.0)(redux@3.7.2)))(react@16.14.0)(scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/7b6768fc6dfef6b343a06f992587b74807043961)(tslib@2.8.1)(webpack@4.47.0)
+        version: https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/9cf9e3f991036256abd42eb1eb6c24ac92455a70(react-dom@16.14.0(react@16.14.0))(react-intl-redux@0.7.0(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-redux@5.0.7(react@16.14.0)(redux@3.7.2)))(react@16.14.0)(scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/7b6768fc6dfef6b343a06f992587b74807043961)(tslib@2.8.1)(webpack@4.47.0)
       scratch-render-fonts:
         specifier: github:TurboWarp/scratch-render-fonts#master
         version: https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/7b6768fc6dfef6b343a06f992587b74807043961
@@ -102,8 +102,8 @@ importers:
 
 packages:
 
-  '@babel/cli@7.29.17':
-    resolution: {integrity: sha512-gpMFi4PcwSeoODgv5Ed2Gxbz8EhTJoOzSSNsgZHgHQRbz1Shm7jMSHAsMHyM29bBQDOZ0xbvgnzIqZ4A1qxuQw==}
+  '@babel/cli@7.29.20':
+    resolution: {integrity: sha512-D6IGl+j4Lzx+Yo31H0bEMBext9LrCRP8nxDRQjNP9eAzYJUchg9UjAe7TS9Z+MiMXOeMovICbPlS78/Iu7VsBA==}
     engines: {node: '>=6.9.0'}
     hasBin: true
     peerDependencies:
@@ -805,8 +805,8 @@ packages:
     version: 0.0.0
     engines: {node: '>=24'}
 
-  '@nitro-bolt/extensions@https://codeload.github.com/Nitro-Bolt/extensions/tar.gz/e1cfc65fcbc92243bde39d908fd0b739ddca41f4':
-    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/extensions/tar.gz/e1cfc65fcbc92243bde39d908fd0b739ddca41f4}
+  '@nitro-bolt/extensions@https://codeload.github.com/Nitro-Bolt/extensions/tar.gz/79b37cd4de13d5e8d97803ce9d2e3dd2611d3e3a':
+    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/extensions/tar.gz/79b37cd4de13d5e8d97803ce9d2e3dd2611d3e3a}
     version: 0.0.1
     engines: {node: ^22.13.0 || >=23.2.0}
 
@@ -2797,8 +2797,8 @@ packages:
     resolution: {integrity: sha512-UfoeMA6fIJ8wTYFEUjelnaGI67v6+N7qXJEvQuIGa99l4xsCruSYOVSQ0uPANn4dAzm8lkYPaKLrrijLq7x23w==}
     engines: {node: '>= 0.4'}
 
-  is-core-module@2.18.0:
-    resolution: {integrity: sha512-qyax9fgaKOEC4qK8WZn7Q4IcoZC9RC1O1fFxRcRTq/oMMkWT/uXpqpXa12kzWR409zAt1drYN9N9BO26UmBCmw==}
+  is-core-module@2.19.0:
+    resolution: {integrity: sha512-9RFA8t3DI4yJRmG7MC+rbUmT7pRwW+YdIUdHqSmXgsjNdFNRqqWmlZm8iVxqL6SvuGXFK+MUhGZVPa68KUbZHw==}
     engines: {node: '>= 0.4'}
 
   is-data-descriptor@1.0.1:
@@ -4216,24 +4216,24 @@ packages:
     resolution: {tarball: https://codeload.github.com/TurboWarp/scratch-audio/tar.gz/dc47bf3bc177289531ed8a4fb616fed895dc303a}
     version: 0.1.0
 
-  scratch-blocks@https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/9a37ff3d58f84b0ecf5b0e3b96fd6162cbc90e9b:
-    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/9a37ff3d58f84b0ecf5b0e3b96fd6162cbc90e9b}
+  scratch-blocks@https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/ca6f68214e30db75473b344e7fa1a83c6035f934:
+    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/ca6f68214e30db75473b344e7fa1a83c6035f934}
     version: 0.1.0
 
-  scratch-gui@https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/62d1868be71417b9e2ae5d3aa979fd9d103338d2:
-    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/62d1868be71417b9e2ae5d3aa979fd9d103338d2}
+  scratch-gui@https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/9cf9e3f991036256abd42eb1eb6c24ac92455a70:
+    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/9cf9e3f991036256abd42eb1eb6c24ac92455a70}
     version: 3.2.37
     peerDependencies:
       react: ^16.0.0
       react-dom: ^16.0.0
 
-  scratch-l10n@https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/48711247fd7a0f9a39dcee13567eea7b742d45e6:
-    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/48711247fd7a0f9a39dcee13567eea7b742d45e6}
+  scratch-l10n@https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/8639121154c4255b0b14e0fa8c59b9725863e9b8:
+    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/8639121154c4255b0b14e0fa8c59b9725863e9b8}
     version: 3.1001.0
     hasBin: true
 
-  scratch-paint@https://codeload.github.com/Nitro-Bolt/scratch-paint/tar.gz/06bc70233e2334bf0d6187b130c6a8ba27596e30:
-    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-paint/tar.gz/06bc70233e2334bf0d6187b130c6a8ba27596e30}
+  scratch-paint@https://codeload.github.com/Nitro-Bolt/scratch-paint/tar.gz/2a18c9dc129d02193edee33fd912f635de07f4e0:
+    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-paint/tar.gz/2a18c9dc129d02193edee33fd912f635de07f4e0}
     version: 2.1.61
     peerDependencies:
       react: ^16
@@ -5016,7 +5016,7 @@ packages:
 
 snapshots:
 
-  '@babel/cli@7.29.17(@babel/core@7.28.4)':
+  '@babel/cli@7.29.20(@babel/core@7.28.4)':
     dependencies:
       '@babel/core': 7.28.4
       '@jridgewell/trace-mapping': 0.3.31
@@ -5952,7 +5952,7 @@ snapshots:
       markdown-it-container: 4.0.0
       prismjs: 1.30.0
 
-  '@nitro-bolt/extensions@https://codeload.github.com/Nitro-Bolt/extensions/tar.gz/e1cfc65fcbc92243bde39d908fd0b739ddca41f4(jiti@2.5.1)':
+  '@nitro-bolt/extensions@https://codeload.github.com/Nitro-Bolt/extensions/tar.gz/79b37cd4de13d5e8d97803ce9d2e3dd2611d3e3a(jiti@2.5.1)':
     dependencies:
       '@nitro-bolt/scratchblocks': 1.1.3
       '@nitro-bolt/types': https://codeload.github.com/Nitro-Bolt/types/tar.gz/089675e8d72c378f1b71a01e932447199a83ec66
@@ -8408,7 +8408,7 @@ snapshots:
     dependencies:
       hasown: 2.0.4
 
-  is-core-module@2.18.0:
+  is-core-module@2.19.0:
     dependencies:
       hasown: 2.0.4
 
@@ -9776,7 +9776,7 @@ snapshots:
   resolve@1.22.14:
     dependencies:
       es-errors: 1.3.0
-      is-core-module: 2.18.0
+      is-core-module: 2.19.0
       path-parse: 1.0.7
       supports-preserve-symlinks-flag: 1.0.0
 
@@ -9889,9 +9889,9 @@ snapshots:
       '@turbowarp/nanolog': 0.2.0
       '@turbowarp/startaudiocontext': 1.0.0
 
-  scratch-blocks@https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/9a37ff3d58f84b0ecf5b0e3b96fd6162cbc90e9b: {}
+  scratch-blocks@https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/ca6f68214e30db75473b344e7fa1a83c6035f934: {}
 
-  scratch-gui@https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/62d1868be71417b9e2ae5d3aa979fd9d103338d2(react-dom@16.14.0(react@16.14.0))(react-intl-redux@0.7.0(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-redux@5.0.7(react@16.14.0)(redux@3.7.2)))(react@16.14.0)(scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/7b6768fc6dfef6b343a06f992587b74807043961)(tslib@2.8.1)(webpack@4.47.0):
+  scratch-gui@https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/9cf9e3f991036256abd42eb1eb6c24ac92455a70(react-dom@16.14.0(react@16.14.0))(react-intl-redux@0.7.0(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-redux@5.0.7(react@16.14.0)(redux@3.7.2)))(react@16.14.0)(scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/7b6768fc6dfef6b343a06f992587b74807043961)(tslib@2.8.1)(webpack@4.47.0):
     dependencies:
       '@microbit/microbit-universal-hex': 0.2.2(tslib@2.8.1)
       '@nitro-bolt/scratch-storage': 1.0.6(webpack@4.47.0)
@@ -9953,9 +9953,9 @@ snapshots:
       redux: 3.7.2
       redux-throttle: 0.1.1
       scratch-audio: https://codeload.github.com/TurboWarp/scratch-audio/tar.gz/dc47bf3bc177289531ed8a4fb616fed895dc303a
-      scratch-blocks: https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/9a37ff3d58f84b0ecf5b0e3b96fd6162cbc90e9b
-      scratch-l10n: https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/48711247fd7a0f9a39dcee13567eea7b742d45e6
-      scratch-paint: https://codeload.github.com/Nitro-Bolt/scratch-paint/tar.gz/06bc70233e2334bf0d6187b130c6a8ba27596e30(react-dom@16.14.0(react@16.14.0))(react-intl-redux@0.7.0(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-redux@5.0.7(react@16.14.0)(redux@3.7.2)))(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-popover@0.5.10)(react-redux@5.0.7(react@16.14.0)(redux@3.7.2))(react-responsive@5.0.0(react@16.14.0))(react-style-proptype@3.2.2)(react-tooltip@3.8.0(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react@16.14.0)(redux@3.7.2)(scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/7b6768fc6dfef6b343a06f992587b74807043961)
+      scratch-blocks: https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/ca6f68214e30db75473b344e7fa1a83c6035f934
+      scratch-l10n: https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/8639121154c4255b0b14e0fa8c59b9725863e9b8
+      scratch-paint: https://codeload.github.com/Nitro-Bolt/scratch-paint/tar.gz/2a18c9dc129d02193edee33fd912f635de07f4e0(react-dom@16.14.0(react@16.14.0))(react-intl-redux@0.7.0(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-redux@5.0.7(react@16.14.0)(redux@3.7.2)))(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-popover@0.5.10)(react-redux@5.0.7(react@16.14.0)(redux@3.7.2))(react-responsive@5.0.0(react@16.14.0))(react-style-proptype@3.2.2)(react-tooltip@3.8.0(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react@16.14.0)(redux@3.7.2)(scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/7b6768fc6dfef6b343a06f992587b74807043961)
       scratch-render: https://codeload.github.com/Nitro-Bolt/scratch-render/tar.gz/58660683711d68a7d93207cdefeeae929469c0ea(webpack@4.47.0)
       scratch-vm: https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/b2bf0e98504aae849349cee6877482d68d4cd59f(@turbowarp/scratch-svg-renderer@1.1.0(scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/7b6768fc6dfef6b343a06f992587b74807043961))(webpack@4.47.0)
       style-loader: 0.23.1
@@ -9971,9 +9971,9 @@ snapshots:
       - tslib
       - webpack
 
-  scratch-l10n@https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/48711247fd7a0f9a39dcee13567eea7b742d45e6:
+  scratch-l10n@https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/8639121154c4255b0b14e0fa8c59b9725863e9b8:
     dependencies:
-      '@babel/cli': 7.29.17(@babel/core@7.28.4)
+      '@babel/cli': 7.29.20(@babel/core@7.28.4)
       '@babel/core': 7.28.4
       '@transifex/api': 4.3.0
       download: 8.0.0
@@ -9981,7 +9981,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  scratch-paint@https://codeload.github.com/Nitro-Bolt/scratch-paint/tar.gz/06bc70233e2334bf0d6187b130c6a8ba27596e30(react-dom@16.14.0(react@16.14.0))(react-intl-redux@0.7.0(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-redux@5.0.7(react@16.14.0)(redux@3.7.2)))(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-popover@0.5.10)(react-redux@5.0.7(react@16.14.0)(redux@3.7.2))(react-responsive@5.0.0(react@16.14.0))(react-style-proptype@3.2.2)(react-tooltip@3.8.0(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react@16.14.0)(redux@3.7.2)(scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/7b6768fc6dfef6b343a06f992587b74807043961):
+  scratch-paint@https://codeload.github.com/Nitro-Bolt/scratch-paint/tar.gz/2a18c9dc129d02193edee33fd912f635de07f4e0(react-dom@16.14.0(react@16.14.0))(react-intl-redux@0.7.0(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-redux@5.0.7(react@16.14.0)(redux@3.7.2)))(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-popover@0.5.10)(react-redux@5.0.7(react@16.14.0)(redux@3.7.2))(react-responsive@5.0.0(react@16.14.0))(react-style-proptype@3.2.2)(react-tooltip@3.8.0(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react@16.14.0)(redux@3.7.2)(scratch-render-fonts@https://codeload.github.com/TurboWarp/scratch-render-fonts/tar.gz/7b6768fc6dfef6b343a06f992587b74807043961):
     dependencies:
       '@nitro-bolt/paper': 0.13.2
       '@turbowarp/nanolog': 0.2.0
