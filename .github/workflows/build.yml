@@ -38,7 +38,9 @@ jobs:
         if: inputs.version_suffix != ''
         run: node scripts/set-build-version.mjs "${{ inputs.version_suffix }}"
       - name: Install strip-nondeterminism
-        run: sudo apt-get install strip-nondeterminism
+        run: |
+          sudo apt-get update
+          sudo apt-get install strip-nondeterminism
       - name: Install pnpm
         uses: pnpm/action-setup@v4
       - name: Install Node.js
@@ -178,30 +180,16 @@ jobs:
           if-no-files-found: error
 
   build-windows:
-    # GitHub's Windows runners have a C: drive and a D: drive.
-    # C: is for the OS and has good read performance but awful write performance.
-    # D: has much better faster write performance (>20x faster than C:)
-    # We want to use the D: drive whenever we can. Trying to do "pnpm install" on the
-    # C: drive has been observed to take over an hour!
     runs-on: blacksmith-4vcpu-windows-2025
     steps:
-      # actions/checkout can only clone to paths in $GITHUB_WORKSPACE which is on the C: drive,
-      # so we have to clone to C: then copy to D: after. This repository itself isn't huge so
-      # this is plenty fast.
       - name: Checkout
         uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
           submodules: recursive
           persist-credentials: false
-          path: repo
-      - name: "Move repository to D: drive"
-        run: |
-          Copy-Item -Path repo -Destination D:\repo -Recurse
-          Remove-Item -Path repo -Recurse -Force
       - name: Set build version
         if: inputs.version_suffix != ''
-        working-directory: D:\repo
         run: node scripts/set-build-version.mjs "${{ inputs.version_suffix }}"
       - name: Install pnpm
         uses: pnpm/action-setup@v4
@@ -211,24 +199,13 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 26
-      # The repository being on D: means that node_modules IO will be fast, but pnpm still caches
-      # packages in a folder on C: by default. We need to make sure pnpm uses the D: drive instead
-      # otherwise we still get bottlenecked by C:.
-      - name: "Configure pnpm to use D: drive"
-        run: |
-          pnpm config set store-dir D:\pnpm-store
-          pnpm config set cache-dir D:\pnpm-cache
       - name: Install dependencies
-        working-directory: D:\repo
         run: pnpm install --frozen-lockfile
       - name: Fetch
-        working-directory: D:\repo
         run: pnpm run fetch
       - name: Compile
-        working-directory: D:\repo
         run: pnpm run webpack:prod
       - name: Package
-        working-directory: D:\repo
         env:
           PRODUCTION: ${{ inputs.production }}
           UPDATE_CHANNEL: ${{ inputs.update_channel }}
@@ -241,10 +218,8 @@ jobs:
           node release-automation/build.mjs --windows-portable --x64 $productionArgument $updateChannelArgument
           node release-automation/build.mjs --windows-legacy --ia32 --x64 $productionArgument $updateChannelArgument
       - name: Print file tree
-        working-directory: D:\repo
         run: node scripts/print-file-tree.mjs dist
       - name: Verify artifacts
-        working-directory: D:\repo
         shell: pwsh
         env:
           MICROSOFT_STORE: ${{ inputs.microsoft_store }}
@@ -275,6 +250,6 @@ jobs:
         with:
           name: windows
           path: |
-            D:\repo\dist\*.exe
-            D:\repo\dist\*.appx
+            dist\*.exe
+            dist\*.appx
           if-no-files-found: error
