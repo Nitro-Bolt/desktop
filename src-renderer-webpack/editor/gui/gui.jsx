@@ -1,6 +1,6 @@
 import React from 'react';
 import {compose} from 'redux';
-import GUI, {AppStateHOC} from 'scratch-gui';
+import GUI, {AppStateHOC, NBCommandManagerHOC} from 'scratch-gui';
 
 import ErrorContainerHOC from '../error/error-container-hoc.jsx';
 import DesktopHOC from './desktop-hoc.jsx';
@@ -12,6 +12,7 @@ import './gui.css';
 const WrappedGUI = compose(
   ErrorContainerHOC,
   AppStateHOC,
+  NBCommandManagerHOC,
   DesktopHOC,
   CloudProviderHOC
 )(GUI);
