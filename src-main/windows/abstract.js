@@ -302,33 +302,6 @@ class AbstractWindow {
         webContents.toggleDevTools();
       }
 
-      // Ctrl+N to open new window
-      if (input.control && input.key.toLowerCase() === 'n') {
-        event.preventDefault();
-
-        // Imported late to due circular dependencies
-        const EditorWindow = require('./editor');
-        EditorWindow.newWindow();
-      }
-
-      // Ctrl+Equals/Plus to zoom in (depends on keyboard layout)
-      if (input.control && (input.key === '=' || input.key === '+')) {
-        event.preventDefault();
-        webContents.setZoomLevel(webContents.getZoomLevel() + 1);
-      }
-
-      // Ctrl+Minus/Underscore to zoom out
-      if (input.control && input.key === '-') {
-        event.preventDefault();
-        webContents.setZoomLevel(webContents.getZoomLevel() - 1);
-      }
-
-      // Ctrl+0 to reset zoom
-      if (input.control && input.key === '0') {
-        event.preventDefault();
-        webContents.setZoomLevel(0);
-      }
-
       // F11 and alt+enter to toggle fullscreen
       if (input.key === 'F11' || (input.key === 'Enter' && input.alt)) {
         // Don't do preventDefault() for alt+enter as then the renderer won't receive the
@@ -338,12 +311,6 @@ class AbstractWindow {
           event.preventDefault();
         }
         this.window.setFullScreen(!this.window.isFullScreen());
-      }
-
-      // Ctrl+R to reload
-      if (input.control && input.key.toLowerCase() === 'r') {
-        event.preventDefault();
-        this.reload();
       }
     }
   }
