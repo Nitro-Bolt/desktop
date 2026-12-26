@@ -35,7 +35,6 @@ You can also link other components (i.e. `scratch-gui`):
 ```bash
 # this is assuming scratch-gui and desktop are under the same parent folder
 pnpm i
-pnpm run build
 
 cd ../desktop
 pnpm i

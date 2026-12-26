@@ -1,9 +1,19 @@
 const path = require('path');
 const {DefinePlugin, ProvidePlugin} = require('webpack');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
-const MonacoWebpackPlugin = require('monaco-editor-webpack-plugin');
 
 const rawQuery = /[?&]raw(?:[=&]|$)/;
+const rendererSource = path.resolve(__dirname, 'src-renderer-webpack');
+const babel = {
+    loader: 'babel-loader',
+    options: {
+        babelrc: false,
+        presets: [
+            '@babel/preset-env',
+            ['@babel/preset-react', {runtime: 'classic'}]
+        ]
+    }
+};
 
 const base = {
     mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
@@ -33,26 +43,22 @@ const base = {
             {
                 test: /\.jsx?$/,
                 resourceQuery: {not: [rawQuery]},
-                loader: 'babel-loader',
-                include: [
-                    path.resolve(__dirname, 'src-renderer-webpack'),
-                    /node_modules[\\/]scratch-[^\\/]+[\\/]src/,
-                    /node_modules[\\/](htmlparser2|domhandler|domutils|dom-serializer|entities)[\\/]/,
-                    /node_modules[\\/]pify/,
-                    /node_modules[\\/]@vernier[\\/]godirect/
-                ],
-                options: {
-                    babelrc: false,
-                    presets: [
-                        '@babel/preset-env',
-                        ['@babel/preset-react', {runtime: 'classic'}]
-                    ]
-                }
+                oneOf: [{
+                    include: rendererSource,
+                    use: babel
+                }, {
+                    descriptionData: {name: /^scratch-/},
+                    include: /[\\/]src[\\/]/,
+                    use: babel
+                }, {
+                    include: /node_modules[\\/](htmlparser2|domhandler|domutils|dom-serializer|entities|pify|@vernier[\\/]godirect)[\\/]/,
+                    use: babel
+                }]
             },
             {
                 test: /\.js$/,
                 resourceQuery: {not: [rawQuery]},
-                include: path.resolve(__dirname, 'src-renderer-webpack'),
+                include: rendererSource,
                 type: 'javascript/auto'
             },
             {
@@ -121,7 +127,7 @@ module.exports = [
             path: path.resolve(__dirname, 'dist-renderer-webpack/editor/gui'),
             filename: 'index.js',
             chunkFilename: '[name].js',
-            publicPath: '',
+            publicPath: 'auto',
             clean: true
         },
         entry: './src-renderer-webpack/editor/gui/index.jsx',
@@ -132,7 +138,6 @@ module.exports = [
                 'process.env.ROOT': '""',
                 'process.env.ENABLE_WINDCHIMES': '""'
             }),
-            new MonacoWebpackPlugin(),
             new CopyWebpackPlugin({
                 patterns: [
                     {

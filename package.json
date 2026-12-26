@@ -42,7 +42,6 @@
     "css-loader": "^7.1.5",
     "electron": "^45.5.0",
     "electron-builder": "^26.18.0",
-    "monaco-editor-webpack-plugin": "^4.2.0",
     "postcss": "^8.5.35",
     "postcss-import": "^17.0.1",
     "postcss-loader": "^8.2.2",
@@ -50,7 +49,6 @@
     "process": "^0.11.10",
     "scratch-gui": "github:Nitro-Bolt/scratch-gui#develop",
     "style-loader": "^4.0.0",
-    "url-loader": "^4.1.1",
     "util": "^0.12.5",
     "webpack": "5.113.0",
     "webpack-cli": "^7.3.3"
