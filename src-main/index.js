@@ -61,6 +61,23 @@ appendFeatureSwitch('disable-features', 'DeferRendererTasksAfterInput');
 // an Electron/Chromium bug (https://github.com/TurboWarp/desktop/issues/1446).
 appendFeatureSwitch('enable-features', 'SharedArrayBuffer');
 
+/**
+ * Add new --js-flags arguments without breaking anything that the user might've supplied on command line.
+ * @param {string[]} flags
+ */
+const addDefaultJSFlags = (flags) => {
+  const existing = app.commandLine.getSwitchValue('js-flags');
+  app.commandLine.appendSwitch('js-flags', [...flags, existing].filter(Boolean).join(' '));
+};
+
+// Enable more aggressive V8 inlining.
+addDefaultJSFlags([
+  // Default: 460
+  '--max-inlined-bytecode-size=1500',
+  // Default: 920
+  '--max-inlined-bytecode-size-cumulative=4000'
+]);
+
 if (!settings.hardwareAcceleration) {
   app.disableHardwareAcceleration();
 
@@ -82,11 +99,11 @@ app.on('session-created', (session) => {
     if (!webContents) {
       return framelessPermissions.check(permission, requestingOrigin, details);
     }
-    if (!details.isMainFrame) {
-      return false;
-    }
     const window = AbstractWindow.getWindowByWebContents(webContents);
     if (!window) {
+      return false;
+    }
+    if (!window.isTrustedFrame(details)) {
       return false;
     }
     const allowed = window.handlePermissionCheck(permission, details);
@@ -98,12 +115,12 @@ app.on('session-created', (session) => {
       callback(framelessPermissions.request(permission, details));
       return;
     }
-    if (!details.isMainFrame) {
+    const window = AbstractWindow.getWindowByWebContents(webContents);
+    if (!window) {
       callback(false);
       return;
     }
-    const window = AbstractWindow.getWindowByWebContents(webContents);
-    if (!window) {
+    if (!window.isTrustedFrame(details)) {
       callback(false);
       return;
     }

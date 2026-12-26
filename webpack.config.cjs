@@ -1,31 +1,71 @@
 const path = require('path');
-const {DefinePlugin} = require('webpack');
+const {DefinePlugin, ProvidePlugin} = require('webpack');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const MonacoWebpackPlugin = require('monaco-editor-webpack-plugin');
+
+const rawQuery = /[?&]raw(?:[=&]|$)/;
 
 const base = {
     mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
     devtool: process.env.NODE_ENV === 'production' ? false : 'cheap-source-map',
-    target: 'web',
+    performance: {
+        hints: false
+    },
+    resolve: {
+        extensions: ['...', '.jsx'],
+        fallback: {
+            assert: require.resolve('assert/'),
+            util: require.resolve('util/')
+        }
+    },
+    ignoreWarnings: [
+        {
+            module: /react-virtualized/,
+            message: /bpfrpt_proptype_WindowScroller/
+        }
+    ],
     module: {
         rules: [
             {
+                resourceQuery: rawQuery,
+                type: 'asset/source'
+            },
+            {
                 test: /\.jsx?$/,
+                resourceQuery: {not: [rawQuery]},
                 loader: 'babel-loader',
+                include: [
+                    path.resolve(__dirname, 'src-renderer-webpack'),
+                    /node_modules[\\/]scratch-[^\\/]+[\\/]src/,
+                    /node_modules[\\/](htmlparser2|domhandler|domutils|dom-serializer|entities)[\\/]/,
+                    /node_modules[\\/]pify/,
+                    /node_modules[\\/]@vernier[\\/]godirect/
+                ],
                 options: {
-                    presets: ['@babel/preset-env', '@babel/preset-react']
+                    babelrc: false,
+                    presets: [
+                        '@babel/preset-env',
+                        ['@babel/preset-react', {runtime: 'classic'}]
+                    ]
                 }
             },
             {
-                test: /\.(svg|png|wav|gif|jpg|mp3|woff2|woff|ttf|hex)$/,
-                loader: 'file-loader',
-                options: {
-                    outputPath: 'static/assets/',
-                    esModule: false
+                test: /\.js$/,
+                resourceQuery: {not: [rawQuery]},
+                include: path.resolve(__dirname, 'src-renderer-webpack'),
+                type: 'javascript/auto'
+            },
+            {
+                test: /\.(svg|png|wav|gif|jpg|mp3|woff2?|ttf|hex)$/,
+                resourceQuery: {not: [rawQuery]},
+                type: 'asset/resource',
+                generator: {
+                    filename: 'static/assets/[contenthash][ext]'
                 }
             },
             {
                 test: /\.css$/,
+                resourceQuery: {not: [rawQuery]},
                 include: /node_modules[\\/]monaco-editor/,
                 use: [
                     {
@@ -38,6 +78,7 @@ const base = {
             },
             {
                 test: /\.css$/,
+                resourceQuery: {not: [rawQuery]},
                 exclude: /node_modules[\\/]monaco-editor/,
                 use: [
                     {
@@ -46,10 +87,13 @@ const base = {
                     {
                         loader: 'css-loader',
                         options: {
-                            modules: true,
+                            modules: {
+                                localIdentName: '[name]_[local]_[hash:base64:5]',
+                                namedExport: false,
+                                exportLocalsConvention: 'camelCase'
+                            },
                             importLoaders: 1,
-                            localIdentName: '[name]_[local]_[hash:base64:5]',
-                            camelCase: true
+                            sourceMap: false
                         }
                     },
                     {
@@ -77,12 +121,16 @@ module.exports = [
             path: path.resolve(__dirname, 'dist-renderer-webpack/editor/gui'),
             filename: 'index.js',
             chunkFilename: '[name].js',
-            publicPath: ''
+            publicPath: '',
+            clean: true
         },
         entry: './src-renderer-webpack/editor/gui/index.jsx',
         plugins: [
+            new ProvidePlugin({process: require.resolve('process/browser')}),
             new DefinePlugin({
-                'process.env.ROOT': '""'
+                'process.env.DEBUG': Boolean(process.env.DEBUG),
+                'process.env.ROOT': '""',
+                'process.env.ENABLE_WINDCHIMES': '""'
             }),
             new MonacoWebpackPlugin(),
             new CopyWebpackPlugin({
@@ -106,20 +154,15 @@ module.exports = [
                     }
                 ]
             })
-        ],
-        resolve: {
-            alias: {
-                'scratch-gui$': path.resolve(__dirname, 'node_modules/scratch-gui/src/index.js'),
-                'scratch-render-fonts$': path.resolve(__dirname, 'node_modules/scratch-gui/src/lib/tw-scratch-render-fonts'),
-            }
-        }
+        ]
     },
 
     {
         ...base,
         output: {
             path: path.resolve(__dirname, 'dist-renderer-webpack/editor/addons'),
-            filename: 'index.js'
+            filename: 'index.js',
+            clean: true
         },
         entry: './src-renderer-webpack/editor/addons/index.jsx',
         plugins: [

@@ -25,39 +25,35 @@
     "semver": "^7.7.3"
   },
   "devDependencies": {
-    "@babel/core": "^7.28.4",
-    "@babel/preset-env": "^7.12.16",
-    "@babel/preset-react": "^7.13.13",
+    "@babel/core": "^8.1.9",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/preset-react": "^8.1.5",
     "@electron/fuses": "^2.1.2",
     "@nitro-bolt/docs": "github:Nitro-Bolt/docs#master",
     "@nitro-bolt/extensions": "github:Nitro-Bolt/extensions#master",
     "@transifex/api": "4.3.0",
     "@turbowarp/docs": "github:TurboWarp/docs#master",
     "@turbowarp/extensions": "github:TurboWarp/extensions#master",
-    "autoprefixer": "^9.8.8",
-    "babel-loader": "^8.4.1",
-    "copy-webpack-plugin": "^6.4.1",
+    "assert": "^2.1.0",
+    "autoprefixer": "^10.7.1",
+    "babel-loader": "^10.1.1",
+    "copy-webpack-plugin": "^14.0.0",
     "cross-env": "^10.1.0",
-    "css-loader": "^1.0.1",
+    "css-loader": "^7.1.5",
     "electron": "^45.5.0",
     "electron-builder": "^26.18.0",
-    "file-loader": "^6.2.0",
     "monaco-editor-webpack-plugin": "^4.2.0",
-    "postcss": "^8.4.13",
-    "postcss-import": "^14.0.0",
-    "postcss-loader": "^4.2.0",
-    "postcss-simple-vars": "^6.0.3",
+    "postcss": "^8.5.35",
+    "postcss-import": "^17.0.1",
+    "postcss-loader": "^8.2.2",
+    "postcss-simple-vars": "^7.0.1",
+    "process": "^0.11.10",
     "scratch-gui": "github:Nitro-Bolt/scratch-gui#develop",
-    "scratch-render-fonts": "github:TurboWarp/scratch-render-fonts#master",
-    "style-loader": "^0.23.0",
+    "style-loader": "^4.0.0",
     "url-loader": "^4.1.1",
-    "webpack": "4.47.0",
-    "webpack-cli": "^4.10.0"
-  },
-  "overrides": {
-    "webpack@4.47.0": {
-      "terser-webpack-plugin": "^4.2.3"
-    }
+    "util": "^0.12.5",
+    "webpack": "5.113.0",
+    "webpack-cli": "^7.3.3"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
