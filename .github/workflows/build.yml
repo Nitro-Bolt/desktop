@@ -102,7 +102,7 @@ jobs:
           if-no-files-found: error
 
   build-mac:
-    runs-on: blacksmith-6vcpu-macos-26
+    runs-on: macos-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
