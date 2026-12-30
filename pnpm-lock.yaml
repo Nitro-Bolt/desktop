@@ -29,7 +29,7 @@ importers:
         version: 2.1.3
       '@nitro-bolt/docs':
         specifier: github:Nitro-Bolt/docs#master
-        version: https://codeload.github.com/Nitro-Bolt/docs/tar.gz/a0d376aec1986fda53351c91338d515a5a057233
+        version: https://codeload.github.com/Nitro-Bolt/docs/tar.gz/15b90e4d5ba9683010e342922e5cf13e8452fc28
       '@nitro-bolt/extensions':
         specifier: github:Nitro-Bolt/extensions#master
         version: https://codeload.github.com/Nitro-Bolt/extensions/tar.gz/19266030fac36ba6db7b897e691ab9d92c5cd713(jiti@2.5.1)
@@ -41,7 +41,7 @@ importers:
         version: https://codeload.github.com/TurboWarp/docs/tar.gz/2a22120cf77c2305aa3a53554e8a31a3590f11a6
       '@turbowarp/extensions':
         specifier: github:TurboWarp/extensions#master
-        version: https://codeload.github.com/TurboWarp/extensions/tar.gz/8bf6275da0ca4c41f2cbf6b702b7cb4d7dd648fe(jiti@2.5.1)
+        version: https://codeload.github.com/TurboWarp/extensions/tar.gz/a786cc288f3917ac3e5e91526e330c09993d142e(jiti@2.5.1)
       assert:
         specifier: ^2.1.0
         version: 2.1.0
@@ -83,7 +83,7 @@ importers:
         version: 0.11.10
       scratch-gui:
         specifier: github:Nitro-Bolt/scratch-gui#develop
-        version: https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/a7bc3f3cc13cf461033de14751f164efa3a0c077(react-dom@16.14.0(react@16.14.0))(react-intl-redux@0.7.0(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-redux@5.0.7(react@16.14.0)(redux@3.7.2)))(react@16.14.0)(tslib@2.8.1)(webpack@5.113.0)
+        version: https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/9bd38b992cd53a5ce07d2fb3e05e692312ce8964(react-dom@16.14.0(react@16.14.0))(react-intl-redux@0.7.0(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-redux@5.0.7(react@16.14.0)(redux@3.7.2)))(react@16.14.0)(tslib@2.8.1)(webpack@5.113.0)
       style-loader:
         specifier: ^4.0.0
         version: 4.0.0(webpack@5.113.0)
@@ -774,8 +774,8 @@ packages:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  '@nitro-bolt/docs@https://codeload.github.com/Nitro-Bolt/docs/tar.gz/a0d376aec1986fda53351c91338d515a5a057233':
-    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/docs/tar.gz/a0d376aec1986fda53351c91338d515a5a057233}
+  '@nitro-bolt/docs@https://codeload.github.com/Nitro-Bolt/docs/tar.gz/15b90e4d5ba9683010e342922e5cf13e8452fc28':
+    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/docs/tar.gz/15b90e4d5ba9683010e342922e5cf13e8452fc28}
     version: 0.0.0
     engines: {node: '>=24'}
 
@@ -837,8 +837,8 @@ packages:
     version: 0.0.0
     engines: {node: '>=24'}
 
-  '@turbowarp/extensions@https://codeload.github.com/TurboWarp/extensions/tar.gz/8bf6275da0ca4c41f2cbf6b702b7cb4d7dd648fe':
-    resolution: {tarball: https://codeload.github.com/TurboWarp/extensions/tar.gz/8bf6275da0ca4c41f2cbf6b702b7cb4d7dd648fe}
+  '@turbowarp/extensions@https://codeload.github.com/TurboWarp/extensions/tar.gz/a786cc288f3917ac3e5e91526e330c09993d142e':
+    resolution: {tarball: https://codeload.github.com/TurboWarp/extensions/tar.gz/a786cc288f3917ac3e5e91526e330c09993d142e}
     version: 0.0.1
     engines: {node: ^22.13.0 || >=23.2.0}
 
@@ -2967,8 +2967,8 @@ packages:
     resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/a0bbd1f757612449d09dfe5334f23f9d21031954}
     version: 0.1.0
 
-  scratch-gui@https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/a7bc3f3cc13cf461033de14751f164efa3a0c077:
-    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/a7bc3f3cc13cf461033de14751f164efa3a0c077}
+  scratch-gui@https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/9bd38b992cd53a5ce07d2fb3e05e692312ce8964:
+    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/9bd38b992cd53a5ce07d2fb3e05e692312ce8964}
     version: 3.2.37
     peerDependencies:
       react: ^16.0.0
@@ -4281,7 +4281,7 @@ snapshots:
       react: 16.14.0
       react-dom: 16.14.0(react@16.14.0)
 
-  '@nitro-bolt/docs@https://codeload.github.com/Nitro-Bolt/docs/tar.gz/a0d376aec1986fda53351c91338d515a5a057233':
+  '@nitro-bolt/docs@https://codeload.github.com/Nitro-Bolt/docs/tar.gz/15b90e4d5ba9683010e342922e5cf13e8452fc28':
     dependencies:
       '@nitro-bolt/scratchblocks': 1.1.3
       ejs: 3.1.10
@@ -4361,7 +4361,7 @@ snapshots:
       markdown-it-container: 4.0.0
       prismjs: 1.30.0
 
-  '@turbowarp/extensions@https://codeload.github.com/TurboWarp/extensions/tar.gz/8bf6275da0ca4c41f2cbf6b702b7cb4d7dd648fe(jiti@2.5.1)':
+  '@turbowarp/extensions@https://codeload.github.com/TurboWarp/extensions/tar.gz/a786cc288f3917ac3e5e91526e330c09993d142e(jiti@2.5.1)':
     dependencies:
       '@turbowarp/json': 0.1.2
       '@turbowarp/scratchblocks': 3.6.7
@@ -6571,7 +6571,7 @@ snapshots:
 
   scratch-blocks@https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/a0bbd1f757612449d09dfe5334f23f9d21031954: {}
 
-  scratch-gui@https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/a7bc3f3cc13cf461033de14751f164efa3a0c077(react-dom@16.14.0(react@16.14.0))(react-intl-redux@0.7.0(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-redux@5.0.7(react@16.14.0)(redux@3.7.2)))(react@16.14.0)(tslib@2.8.1)(webpack@5.113.0):
+  scratch-gui@https://codeload.github.com/Nitro-Bolt/scratch-gui/tar.gz/9bd38b992cd53a5ce07d2fb3e05e692312ce8964(react-dom@16.14.0(react@16.14.0))(react-intl-redux@0.7.0(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-redux@5.0.7(react@16.14.0)(redux@3.7.2)))(react@16.14.0)(tslib@2.8.1)(webpack@5.113.0):
     dependencies:
       '@microbit/microbit-universal-hex': 0.2.2(tslib@2.8.1)
       '@monaco-editor/react': 4.7.0(monaco-editor@0.58.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
